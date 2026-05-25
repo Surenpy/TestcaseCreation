@@ -1,0 +1,36 @@
+requests
+python-dotenv
+pandas
+matplotlib
+seaborn
+openpyxl
+openai
+
+# Web Application
+streamlit>=1.28.0
+streamlit-image-coordinates>=0.4.0
+Pillow>=10.0.0
+
+# Advanced charts
+plotly>=5.17.0
+
+# ── V2.0: Web Element Crawler ─────────────────────────────────────────────
+# Install Playwright browsers after: playwright install chromium
+playwright>=1.44.0
+beautifulsoup4>=4.12.0
+lxml>=5.2.0
+
+# ── V2.0: API Discovery Agent ─────────────────────────────────────────────
+pyyaml>=6.0.1
+jsonschema>=4.22.0
+faker>=25.0.0          # realistic test data generation
+
+# ── V2.0: Test Step Enhancer ──────────────────────────────────────────────
+jinja2>=3.1.4          # templating for script generation
+
+# ── V2.0: Enterprise UI (optional upgrades) ───────────────────────────────
+streamlit-authenticator>=0.4.0
+
+# ── V2.0: Webhook Server (optional) ──────────────────────────────────────
+# fastapi>=0.110.0
+# uvicorn[standard]>=0.29.0

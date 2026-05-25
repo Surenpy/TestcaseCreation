@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  # ── Streamlit Web App ─────────────────────────────────────────────────
+  app:
+    build: .
+    container_name: q2a-app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./output:/app/output
+      - ./.env:/app/.env:ro
+      - ./auth_config.yaml:/app/auth_config.yaml:ro
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ── FastAPI Webhook Server ────────────────────────────────────────────
+  webhook:
+    build: .
+    container_name: q2a-webhook
+    command: ["uvicorn", "webhook_server:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./output:/app/output
+      - ./.env:/app/.env:ro
+    environment:
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET:-}
+      - WEBHOOK_ALLOWED_PROJECTS=${WEBHOOK_ALLOWED_PROJECTS:-}
+      - WEBHOOK_AUTO_GENERATE=true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

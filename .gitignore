@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment / secrets
+.env
+.q2a_settings.json
+.q2a_audit.db
+audit.log
+auth_config.yaml
+
+# Output artifacts
+output/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
